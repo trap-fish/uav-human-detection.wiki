@@ -28,6 +28,15 @@ defined differently to ’pedestrian’ (e.g. person walking on
 footpath). These two classes were merged ahead of training
 since there was no need to differentiate for SAR applications.
 
+### Alternative Datasets
+This was the one and only dataset used for final experimenting and therefore the only one to make it into the report. However there were several other datasets and clocked several days worth of training time on GPUs. Namely, HIT-UAV [1], which after several weeks battling poor results on the other datasets, the same experiments that were turning up 20-40% mAP50 was recording upwards of 80% mAP50 on HIT-UAV. In the end, with no thermal-IR camera for deployment in a real world setting, it was decided to focus on the RGB images with the possibility to revisit this dataset again. The confusion matrix below was the validation dataset result using just a standard YOLOv11n with a cosine learning rate.
+
+![image](https://github.com/user-attachments/assets/d45e04a5-636f-437e-80cf-4227a9c29651)
+
+
+[1] J. Suo, T. Wang, X. Zhang, H. Chen, W. Zhou, and W. Shi, ‘HIT-UAV: A high-altitude infrared thermal dataset for Unmanned Aerial Vehicle-based object detection’, Sci Data, vol. 10, no. 1, p. 227, Apr. 2023, doi: [10.1038/s41597-023-02066-6](https://doi.org/10.1038/s41597-023-02066-6).
+[2] M. Barekatain et al., ‘Okutama-Action: An Aerial View Video Dataset for Concurrent Human Action Detection’, Jun. 15, 2017, arXiv: arXiv:1706.03038. Accessed: Nov. 11, 2024. [Online]. Available: http://arxiv.org/abs/1706.03038
+
 
 [1] P. Zhu, L. Wen, D. Du, X. Bian, H. Fan, Q. Hu, and H. Ling, “Detection
 and Tracking Meet Drones Challenge,” Oct. 2021, arXiv:2001.06303
