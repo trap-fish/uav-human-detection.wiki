@@ -1,0 +1,1 @@
+While this work explored some new avenues not previously investigated, namely deployment on CPU (using openVINO) of an aerial object detection model, along side a counterpart model for NPU deployment on the same device; it must be said that focusing just on YOLO based models was a limiting factor. 
