@@ -1,5 +1,4 @@
-### Background - Object Detection, YOLO and the P2 Layer for Small Objects
-
+### Background - Object Detection
 In it's simplist, object detection is a branch of computer vision in which a target object in an image can be located and its position in the image bounded by four coordinates making up a bounding box, complete with a confidence source as to whether the detection is likely to be what the model has predicted.
 
 This is split into two key branches involving CNN approaches. One is a two stage approach, and the other a one stage approach. A two stage object detector approach will first predict a set of region proposals and secondly a more accurate prediction of the region and class. In contrast, one stage networks, such as YOLOv3 [1] ditch computationally expensive region proposals and predict over regular and dense locations instead, for example using anchor boxes. These predefined anchor boxes of different scales are used to detect an object then modify the anchor box to better fit the ground truth object.
