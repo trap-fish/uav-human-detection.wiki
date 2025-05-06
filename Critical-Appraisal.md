@@ -1,1 +1,3 @@
-While this work explored some new avenues not previously investigated, namely deployment on CPU (using openVINO) of an aerial object detection model, along side a counterpart model for NPU deployment on the same device; it must be said that focusing just on YOLO based models was a limiting factor. 
+While this work explored some new avenues not previously investigated, namely deployment on CPU (using openVINO) of an aerial object detection model, along side a counterpart model for NPU deployment on the same device; it must be said that focusing just on YOLO based models was a limiting factor. RT-DETR was trained however due to excessive GPU consuption and long training times, this model had to be abandoned despite promising results. 
+
+Future work should pick this up with other transformer based models
