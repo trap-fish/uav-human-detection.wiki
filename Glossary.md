@@ -18,7 +18,7 @@ A family of real-time object detection models that predict bounding boxes and cl
 #### LEAF-YOLO
 Custom YOLO build on YOLOv7, consists of LELAN modules and CSPRes2Block within the backbon
 
-### HIC-YOLO
+#### HIC-YOLO
 Head, Involution and CBAM-YOLOv5 elements of a modified YOLOv5 model
 
 #### Involution
@@ -66,8 +66,8 @@ The intermediate layers that fuse and refine features from the backbone, such as
 #### Quantization
 A model compression technique that reduces the precision of weights and activations, typically to int8, for faster and smaller models.
 
-### Pruning
+#### Pruning
 A process of removing unnecessary weights or neurons from a neural network to reduce its size and improve inference speed.
 
-### ONNX (Open Neural Network Exchange)
+#### ONNX (Open Neural Network Exchange)
 An open format for representing machine learning models, enabling interoperability between different frameworks and hardware accelerators.
