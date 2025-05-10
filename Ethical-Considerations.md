@@ -1,3 +1,6 @@
+### False Negative Considerations
+While the accuracy (based on AP50) for the YOLOv11s-P2 model approached the 60% mark with an inference just under 30FPS, there are ethical considerations in using automated equipment in applications such as SAR, and it would be on the end user to assess whether the benefit of an autonomous device will outweigh the risks that arise from missed detections. These scenarios are false negatives and are reflected in the Recall score (as opposed to precision which is impacted by False Postives). Typically, the recall rate for most models observed was higher than the precision, and for this particular use case, holding more weight towards recall may have been a better option.
+
 ### Transferability of Object Detection Models
 While there is a useful purpose for this application, a tool
 that can relieve rescue workers from manually flying and
@@ -15,6 +18,7 @@ environmental purposes being used to cause harm to other
 people?
 
 This is a serious ethical consideration that has no clear answer, if there even is an answer. Regulation must have some viable routes, though likely at a risk of stiffling innovation while at the same time still running the risk anyone who wants to use these tools for harm continue doing so.
+
 
 [1] J. Redmon and A. Farhadi, “YOLOv3: An Incremental Improvement,”
 Apr. 2018, arXiv:1804.02767 [cs]. [Online]. Available: http://arxiv.org/
