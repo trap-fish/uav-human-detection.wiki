@@ -14,3 +14,22 @@ A simplified workflow of the methodology used is shown in the figure below. In e
 ![workflow](https://github.com/user-attachments/assets/2a9eae25-1a87-46b1-8503-2f7183cbb3a7)
 
 When the models were deployed, further analysis was then conducted to investigate inference speed, accuracy after quantization and power consumption.
+
+A summary of the platforms and frameworks used as follows:
+
+* Training
+  * [Ultralytics](https://github.com/ultralytics/ultralytics) - model training
+  * [RT-DETR Repo](https://github.com/lyuwenyu/RT-DETR) - for RT-DETR model training
+  * [Albumentations](https://albumentations.ai/) - data augmentation
+* Evaluation
+  * [Faster COCO Eval](https://github.com/MiXaiLL76/faster_coco_eval) - Primary evaluation tool
+  * Ultralytics - secondary tool, only YOLO models. Bug noticed later in hte project the required manual fixes on each update so was then abandoned entirely
+* Model Compilation
+  * Ultralytics - for export to ONNX and openVINO
+  * [Hailo Software Suite](https://hailo.ai/products/hailo-software/hailo-ai-software-suite/) - installed within Docker container
+    * Data Flow Compiler - for parsing ONNX --> HAR --> quantization of HAR model --> Compile to HEF
+* Deployment
+  * [Hailo Runtime](https://github.com/hailo-ai/hailort) - to run HEF models on Raspberry Pi OS
+  * [openVINO Runtime](https://docs.openvino.ai/2025/get-started/install-openvino/install-openvino-linux.html)- for running openVINO models on Raspberry 
+
+
