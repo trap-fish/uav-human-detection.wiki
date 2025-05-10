@@ -17,4 +17,4 @@
       * [Hailo Software Suite](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Deployment#hailo-software-suite)
       * [Raspberry Pi](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Deployment#raspberry-pi)
 * Professional, social, ethical and sustainability issues
-* Critial Appraisal
+* [Critial Appraisal](https://github.com/trap-fish/uav-human-detection/wiki/Critical-Appraisal)
