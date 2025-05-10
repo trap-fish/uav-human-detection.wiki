@@ -1,10 +1,22 @@
-While this work explored some new avenues not previously investigated, namely deployment on CPU (using openVINO) of an aerial object detection model, along side a counterpart model for NPU deployment on the same device; it must be said that focusing just on YOLO based models was a limiting factor. RT-DETR was trained however due to excessive GPU consuption and long training times, this model had to be abandoned despite promising results. 
+### Limitations of this solution
 
-Future work should pick this up with other transformer based models
+#### Low Light and Noisy/Crowded Scenes
+The solution proposed demonstrates a capability for a lightweight and efficient device to detect humans when mounted to a UAV. Of particular note, it should be pointed out that in low lighting scenes, it was observed these models tended to perform worse and in daylight, as image backgrounds grew more complex the accuracy would decrease. The decision to combine `pedestrian` and `person` classes lead to some parked bikes in the image backgrounds appearing as false positives, due to the similarities to a motorbike in the distance regardless of a rider atop or not. Additionally, occlusions present a challenge not just here but in most other works, with several objects partially occluded objects being missed entirely - this would be highly disadvantageous in settings such as forested search regions for example. Overall many of the models were impacted by the issues highlighted in the LEAF-YOLO paper [20] in which the detection heads for small objects can't capitalise on feature maps generated for complex scenes without further feature extraction refinement. As such, this should be a focus for some future work.
+
+#### Focus on YOLO Series
+While this work explored some new avenues not previously investigated, namely deployment on CPU (using openVINO) of an aerial object detection model, along side a counterpart model for NPU deployment on the same device; it must be said that focusing just on YOLO based models was a limiting factor. RT-DETRv2 was trained, however due to excessive GPU consumption, long training times and an overly complex compilation to the Hailo platform should it have gotten so far, this model had to be abandoned despite promising results. In hindsight, the compilaton of custom models to the Hailo platform was more complicated than expected and particularly so when first getting accustomed to the tool. As such, if things were to be done differently, I'd have started work on the Hailo compliation much earlier, and not only after acceptable training results were obtained.
+
+#### Power Monitoring
+Power consumption on UAVs is highly important and a limiting factor if these can be deployed on SAR operations. The power consumption was measured using a USB monitor and served as a rough estimate for the consumption levels during inference. However, more robust methods should be utilized for this, such as through an INA231 monitor. Additionally, power would need to be recorded for an entire system, including camera video capture and telecommunications; it should also be recorded over a longer period of inference too, to take into account performance at higher temperatures.
+
 
 ### Future Work
 
 #### RT-DETR Series
-This model performed exceptionally well for an 'out-of-the-box' model with only finetuning on the VisDrone-Humans required to achieve 56% AP50 for the smaller [RT-DETR RESNET18](https://github.com/lyuwenyu/RT-DETR/blob/main/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_coco.yml) version. 
+This model performed exceptionally well for an 'out-of-the-box' model with only finetuning on the VisDrone-Humans required to achieve 56% AP50 for the smaller [RTDETR-R18](https://github.com/lyuwenyu/RT-DETR/blob/main/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_coco.yml) version. 
 
 With some architeture adaptions that would better suit this model for small object detection, it could be much more promising than the YOLO series models. One obstacle is the Hailo platform involves a relatively complex process to get custom models running even when there is some support or documentation. For RT-DETR as of May 2025, it doesn't appear this model has ever been deployed on the Hailo device (at least not published) nor do Hailo intend to support it. This is something I would like to investigate further however.
+
+Future work should pick this up with other transformer based models such as VisonTransformers (ViTs also have support on Hailo's Model Zoo).
+
+
