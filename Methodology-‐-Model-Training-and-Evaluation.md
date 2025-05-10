@@ -150,7 +150,7 @@ Models were evaluated at first using the inbuilt Ultralytics functions for evalu
 There were additional models, such as YOLOv5-L, YOLOv8n, RTDETR-L (Ultralytics implementation) among others, but based on a combination of slow training times, poor performance or at least no clear gains in performance compared to the v5 or v11 models selected, these were filtered out after evaluation. With the final models selected for deployment listed above.
 
 
-#### Deployment
+### Deployment
 A pivotal part of this project was the creation of a device capable of assisting search and rescue operations; as such for aid groups, charities and other non-governmental organisations to utilize such hardware, the cost would need to be as low as possible. This was one of the key reasons for selecting a Raspberry Pi 5 Model B+ for the target device. While Hailo’s Hailo8-L Neural Processor was an obvious choice for the accelerator given the cost and speed benefits.
 Two model formats were selected for deployment, OpenVino, which can run on the PI’s ARM CPU and Hailo Executable File, which is needed for the NPU. 
 
@@ -165,7 +165,7 @@ Exporting to ONNX format followed a similar approach, but without the need to qu
 
 ![hailo-build](https://github.com/user-attachments/assets/2b740769-533d-4f09-a59d-57e40ad28c4d)
 
-##### Hailo Software Suite
+#### Hailo Software Suite
 The Hailo Software Suite was used to parse ONNX models, then optimize and compile. Two methods exist for this, which include the Data Flow Compiler and [Hailo Model Zoo]( https://github.com/hailo-ai/hailo_model_zoo). Hailo Model Zoo is more user friendly in regards to setup and use, however using customized models can be tricker. Therefore the Data Flow Compiler approach was taken. The recommended way to setup the DFC was using [Hailo AI’s Software Suite (Hailo-AI SW)]( https://hailo.ai/products/hailo-software/hailo-ai-software-suite/), version 2025.1 was used for this project. This was setup using a Docker Container on an intel based Ubuntu 20.04 machine.
 
 Within the Hailo-AI SW container, there were a range of tutorials in the form of Jupyter notebooks – in the end these notebooks were adapted for the YOLOv11 and YOLOv5 models used and can be found in the code base.
@@ -209,7 +209,7 @@ print(f"compiling har model to {quant_model_har_path}\nto {hef_model_name}\nhard
 hef = runner.compile()
 ```
 
-##### Raspberry Pi
+#### Raspberry Pi
 All OpenVINO and HEF models were then transferred to the Raspberry Pi’s storage system. At this point, [Hailo Runtime (HailoRT)]( https://github.com/hailo-ai/hailort) was installed onto the device at which point the ‘HRT’ tutorials from the Hailo Tutorial library were followed and later adapted for the compiled HEF models.
 The following dependencies were used for Hailo runtime to work
 ```
