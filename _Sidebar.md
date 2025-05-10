@@ -7,5 +7,10 @@
     * [Collection and Processing](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data#dataset-collection-and-processing)
     * [Augmentation](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data#data-augmentation)
   * [Training](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation)
+    * [Model Selection](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#model-selection)
+      * [YOLO Series](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#yolo-series)
+      * [RT-DETRv2](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#rt-detrv2)
+    * [Training](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#training)
+    * [Evaluation](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#evaluation)
 * Professional, social, ethical and sustainability issues
 * Critial Appraisal
