@@ -45,25 +45,30 @@ Models were amended in similar fashion for both the YOLOv5 and YOLOv11, creating
 Where P2 refers to the removal of the P5 head and addition of P2, and Ghost refers to the replacement of the C2F convolutional layers in the backbone with Ghost Conv. Modules.
 
 #### RT-DETRv2
-RT-DETRv2 achieved reasonable validation results on VisDroneDET-2019 (not tested on the human only version), as seen below:
+RT-DETRv2 achieved good validation results on VisDroneDET-2019 (not tested on the human only version), as seen below:
 ```
+Averaged stats: 
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished...
+DONE (t=0.11s).
 IoU metric: bbox
- Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.272
- Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.462
- Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.271
- Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.182
- Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.380
- Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.485
- Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.113
- Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.323
- Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.431
- Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.340
- Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.561
- Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.699
- Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.710
- Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.437
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.246
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.552
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.178
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.224
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.408
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.504
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.039
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.218
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.392
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.371
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.551
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.728
+ Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.775
+ Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.349
+
 ```
-Despite promising results with RTDETRv2, it was decided not to proceed with this model namely due to more promising results on small objects observed with the YOLO series. Additionally, conversion a format deployable on Hailo’s NPU would have resulted in considerable extra effort since this model is not currently supported in Hailo’s Model Zoo. The later point should not be of huge concern, since it is certainly an achievable task. However, since these results were only obtained less than few months before submission of the report, it would have taken substantial amount of time to fully understand the RT-DETR architecture to the degree of parsing, optimizing and compiling this for a Hailo device. As such, it was decided to end the experimental phase with RT-DETR at this point with the intention to resume this at a later point.
+Despite promising results with RTDETRv2, it was decided not to proceed with this model namely due to more promising results on small objects observed with the YOLO series vs parameter count (RT-DETR with ResNET-18 backbone was over 20M parameters). Additionally, conversion a format deployable on Hailo’s NPU would have resulted in considerable extra effort since this model is not currently supported in Hailo’s Model Zoo. The later point should not be of huge concern, since it is certainly an achievable task. However, since these results were only obtained less than few months before submission of the report, it would have taken substantial amount of time to fully understand the RT-DETR architecture to the degree of parsing, optimizing and compiling this for a Hailo device. As such, it was decided to end the experimental phase with RT-DETR at this point with the intention to resume this at a later point.
 
 ### Training
 Models were trained using the Ultralytics framework. Due to the various models that were trained, and the different hyperparameter settings used, a training script was employed to automate the training and compile the results, for example, a snippet of the settings:
