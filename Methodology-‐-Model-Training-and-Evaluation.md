@@ -45,7 +45,7 @@ Models were amended in similar fashion for both the YOLOv5 and YOLOv11, creating
 Where P2 refers to the removal of the P5 head and addition of P2, and Ghost refers to the replacement of the C2F convolutional layers in the backbone with Ghost Conv. Modules.
 
 #### RT-DETRv2
-RT-DETRv2 achieved good validation results on VisDroneDET-2019 (not tested on the human only version), as seen below:
+RT-DETRv2 achieved good validation results on VisDrone-Humans dataset, with AP50 and AP50-95 values of 0.56 and 0.25 respectively, as seen below:
 ```
 Averaged stats: 
 Accumulating evaluation results...
