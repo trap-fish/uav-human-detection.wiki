@@ -20,3 +20,4 @@
 * [Ethical Issues Concerning Human Detection](https://github.com/trap-fish/uav-human-detection/wiki/Ethical-Considerations)
 * [Critial Appraisal](https://github.com/trap-fish/uav-human-detection/wiki/Critical-Appraisal)
   * [Future Work](https://github.com/trap-fish/uav-human-detection/wiki/Critical-Appraisal#future-work)
+* [References](https://github.com/trap-fish/uav-human-detection/wiki/References)
