@@ -2,7 +2,7 @@
 * [Glossary](https://github.com/trap-fish/uav-human-detection/wiki/Glossary)
 * [Introduction](https://github.com/trap-fish/uav-human-detection/wiki/Introduction)
   * [Background](https://github.com/trap-fish/uav-human-detection/wiki/Introduction#background---object-detection)
-* Literature Review
+* [Literature Review](https://github.com/trap-fish/uav-human-detection/wiki/Literature-Review)
 * [Methodology](https://github.com/trap-fish/uav-human-detection/wiki/Methodology)
   * [Summary](https://github.com/trap-fish/uav-human-detection/wiki/Methodology)
   * [Data](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data)
