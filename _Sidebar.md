@@ -6,7 +6,7 @@
   * [Data](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data)
     * [Collection and Processing](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data#dataset-collection-and-processing)
     * [Augmentation](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data#data-augmentation)
-  * [Training](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation)
+  * [Training and Evaluation](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation)
     * [Model Selection](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#model-selection)
       * [YOLO Series](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#yolo-series)
       * [RT-DETRv2](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Model-Training-and-Evaluation#rt-detrv2)
