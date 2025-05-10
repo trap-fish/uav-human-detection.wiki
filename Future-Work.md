@@ -1,0 +1,4 @@
+### RT-DETR Series
+This model performed exceptionally well for an 'out-of-the-box' model with only finetuning on the VisDrone-Humans required to achieve 56% AP50 for the smaller [RT-DETR RESNET18](https://github.com/lyuwenyu/RT-DETR/blob/main/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r18vd_120e_coco.yml) version. 
+
+With some architeture adaptions that would better suit this model for small object detection, it could be much more promising than the YOLO series models. One obstacle is the Hailo platform involves a relatively complex process to get custom models running even when there is some support or documentation. For RT-DETR as of May 2025, it doesn't appear this model has ever been deployed on the Hailo device (at least not published) nor do Hailo intend to support it. This is something I would like to investigate further however.
