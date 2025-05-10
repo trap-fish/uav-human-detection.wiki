@@ -9,6 +9,9 @@ While this work explored some new avenues not previously investigated, namely de
 #### Power Monitoring
 Power consumption on UAVs is highly important and a limiting factor if these can be deployed on SAR operations. The power consumption was measured using a USB monitor and served as a rough estimate for the consumption levels during inference. However, more robust methods should be utilized for this, such as through an INA231 monitor. Additionally, power would need to be recorded for an entire system, including camera video capture and telecommunications; it should also be recorded over a longer period of inference too, to take into account performance at higher temperatures.
 
+#### Average Precision Metric
+Average Precision, or AP at 50% IoU is a typical metric used in object detection; likewise the stricter AP at 50-95% IoU, which takes the average precision over all IoU thresholds from 50% to 95%, in increments of 5%. This value is defined as the area under the PR curve for a given threshold. However, in search and rescue, while both precision and recall are important, recall should hold more weight. Since a less precise model might misclassify non-human objects as humans more often, this is more of an inconvinence in SAR applications, or a waste of time at the worst. But if recall is poor, there is a higher chance of a human in the frame but doesn't get detected - this missed detection could cost lives in SAR applications. Therefore the reliance on AP50 or AP50-95 for this task should be reconsidered.
+
 
 ### Future Work
 
@@ -18,5 +21,8 @@ This model performed exceptionally well for an 'out-of-the-box' model with only 
 With some architeture adaptions that would better suit this model for small object detection, it could be much more promising than the YOLO series models. One obstacle is the Hailo platform involves a relatively complex process to get custom models running even when there is some support or documentation. For RT-DETR as of May 2025, it doesn't appear this model has ever been deployed on the Hailo device (at least not published) nor do Hailo intend to support it. This is something I would like to investigate further however.
 
 Future work should pick this up with other transformer based models such as VisonTransformers (ViTs also have support on Hailo's Model Zoo).
+
+#### Thermal Imagery
+Likewise, as mentioned in the methodology, incrediblely high results were observed using IR-Thermal imagery, this is certainly a promising area that could be explored in more detail. One concern with the results observed was the similarity in many frames across the datasets and the lack of noise or crowded scenes. A more challenging IR-thermal dataset could confirm the advantages of using these specialised cameras.
 
 
