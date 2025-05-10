@@ -1,6 +1,6 @@
 ### Summary
 
-While the overall aim of this project was to develop a UAV capable of assisting Search and Rescue operations through an ability to detect humans from an aerial vantage point, and alert a base station through a commuication network such as LoRA, which could be utilized in the event of damage to standard cellular commuications. 
+While the overall aim of this project was to develop a UAV capable of assisting Search and Rescue operations through an ability to detect humans from an aerial vantage point, and alert a base station through a communication network such as LoRA, which could be utilized in the event of damage to standard cellular communications. 
 
 Scope of the project was later reverted to focus mainly on the computer vision element. This was partially out of personal interest to explore the object detection component in more depth and partially due to time constraints towards the end of the project.
 
