@@ -150,6 +150,9 @@ Models were evaluated at first using the inbuilt Ultralytics functions for evalu
 There were additional models, such as YOLOv5-L, YOLOv8n, RTDETR-L (Ultralytics implementation) among others, but based on a combination of slow training times, poor performance or at least no clear gains in performance compared to the v5 or v11 models selected, these were filtered out after evaluation. With the final models selected for deployment listed above.
 
 [1] W. Lv, Y. Zhao, Q. Chang, K. Huang, G. Wang, and Y. Liu, “RT-DETRv2: Improved Baseline with Bag-of-Freebies for Real-Time Detection Transformer,” *arXiv preprint arXiv:2407.17140*, 2024. [Online]. Available: https://arxiv.org/abs/2407.17140
+
 [2] J. Redmon and A. Farhadi, “YOLOv3: An Incremental Improvement,” Apr. 2018, arXiv:1804.02767 [cs]. [Online]. Available: http://arxiv.org/abs/1804.02767
+
 [3] G. Jocher and J. Qiu, “Ultralytics yolo11,” 2024. [Online]. Available: https://github.com/ultralytics/ultralytics
+
 [4] MiXaiLL76, “Faster-COCO-Eval: Faster interpretation of the original cocoeval,” 2024.
