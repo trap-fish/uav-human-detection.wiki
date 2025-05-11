@@ -1,3 +1,12 @@
+### System Design
+#### Hardware Selection
+A Raspberry Pi was selected for this due to accessability, cost and large online community for support, additionally many the Hailo-8L NPU device was selected based on it's simple integration with this Raspberry Pi. In a production setting, it would be possible to deploy this system as designed here, however it should be noted that the use of other devices, such as FPGAs or other System on Chip development boards could work with a lower power consumption rate. Hence, such devices are mentioned in future work, though the overall system design for this project made sense at the time and in hindsight, it worked quite well.
+
+#### Software Selection
+A large fraction of the model training was performed on the Ultralytics platform, part of the reason for this was the ease of use which allowed for rapid prototyping of models. However in hindsight, this ecosystem was quite restrictive and did not fit well with other frameworks or stand-alone models. For example to compare models trained in Ultralytics vs. the RT-DETR repository, the Ultralytics YOLO model evaluation JSON results needed to be manually edited to work with Faster COCO Eval. Further more, some bugs were found in the code base during the experimental phase, the most critial of which was how they calculated mean Average Precision, which resulted in inflated metrics. Overall the experience with Ultralytics was positive, a key benefit was the YAML configuration style for defining models which many other frameworks and researchers could adopt; though if I was to start over I would seek to descrease the reliance on this framework.
+
+The Hailo Platform proved to be incredibly user friendly in the end, with relatively good documentation, though some gaps for working with customised models. That said, it was a steep learning curve to learn the ins and outs of this software suite and beyond the basics, it took the best part of a month to get into a rhythm in which a model could be trained and compiled to work on the Hailo8-L. As such, any it would be recommended to start using this software at the earliest possible stage of the project, whereas I only started it after some initial models were selected after experimentation.
+
 ### Limitations of this solution
 
 #### Low Light and Noisy/Crowded Scenes
