@@ -44,6 +44,17 @@ Models were amended in similar fashion for both the YOLOv5 and YOLOv11, creating
 
 Where P2 refers to the removal of the P5 head and addition of P2, and Ghost refers to the replacement of the C2F convolutional layers in the backbone with Ghost Conv. Modules.
 
+##### YOLOV5 Anchors
+In the YAML snippet above, there is mention of the model having 3 Anchors per P-detection head. For all anchor box based models, these anchors generally need to be predefined based on the datasets and problem they are trying to solve for. Since this was a small object dataset, the default anchors were generally too large and therefore new anchors were needed. Within Ultralytics, this issue will automatically be detected and a new set of anchor boxes are generated automatically using k-means clustering (clustering is often used to generate the anchor boxes). However, later, the Hailo platform required these same settings for its NMS configuration. Therefore the anchors were extracted using PyTorch as below, and later used in the [NMS Config file such as this one](https://github.com/trap-fish/uav-human-detection/blob/main/hailo-ai/shared_with_docker/visdrone/postprocess_config/yolov11p2_nms_config_visdrone.json).
+```
+model = 'yolov5v0_exp11_export/weights/best.pt'
+modelpath = os.path.join(root, model)
+m = torch.load(modelpath)["model"]
+detect = list(m.children())[0][-1]
+print(detect.anchor_grid)
+```
+
+
 #### RT-DETRv2
 RT-DETRv2 achieved good validation results on VisDrone-Humans dataset, with AP50 and AP50-95 values of 0.56 and 0.25 respectively, as seen below:
 ```
