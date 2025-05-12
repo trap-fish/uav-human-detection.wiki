@@ -110,12 +110,22 @@ in 2022 IEEE International Symposium on Circuits and Systems
 [37] L. Roeder, “Netron.app,” Jan. 2025. [Online]. Available: https:
 //netron.app/
 
-[38] M. Rastegari, V. Ordonez, J. Redmon, and A. Farhadi, “Enabling
+[38] Z. Liu, Y. Lin, Y. Cao, H. Hu, Y. Wei, Z. Zhang, S. Lin, and B. Guo,
+“Swin transformer: Hierarchical vision transformer using shifted
+windows,” 2021. [Online]. Available: https://arxiv.org/abs/2103.14030
+
+[39] N. U. A. Tahir, Z. Long, Z. Zhang, M. Asim, and M. ELAffendi,
+“PVswin-YOLOv8s: UAV-Based Pedestrian and Vehicle Detection
+for Traffic Management in Smart Cities Using Improved YOLOv8,”
+Drones, vol. 8, no. 3, p. 84, Feb. 2024. [Online]. Available:
+https://www.mdpi.com/2504-446X/8/3/84
+
+[40] M. Rastegari, V. Ordonez, J. Redmon, and A. Farhadi, “Enabling
 AI at the edge with XNOR-networks,” Communications of the
 ACM, vol. 63, no. 12, pp. 83–90, Nov. 2020. [Online]. Available:
 https://dl.acm.org/doi/10.1145/3429945
 
-[39] J. Suo, T. Wang, X. Zhang, H. Chen, W. Zhou, and W. Shi,
+[41] J. Suo, T. Wang, X. Zhang, H. Chen, W. Zhou, and W. Shi,
 “HIT-UAV: A high-altitude infrared thermal dataset for Unmanned
 Aerial Vehicle-based object detection,” Scientific Data, vol. 10, no. 1,
 p. 227, Apr. 2023. [Online]. Available: https://www.nature.com/articles/
