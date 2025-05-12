@@ -1,5 +1,4 @@
-References below were copied from the report for consistency, though not all references below were used in the review above, however reference number was not adjusted, hence redundant references were not removed.
-
+References below were copied from the report for consistency, though not all references below were used in the review above, however reference number was not adjusted, hence redundant references were not removed unless otherwise stated outside of this footer.
 #### References
 
 [1] T. Singh, H. Gangloff, and M.-T. Pham, “Object counting from
