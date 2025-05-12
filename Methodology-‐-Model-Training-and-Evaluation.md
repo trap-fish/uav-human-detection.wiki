@@ -1,9 +1,9 @@
 As mentioned in the [dataset](https://github.com/trap-fish/uav-human-detection/wiki/Methodology-%E2%80%90-Data) section, there were several experiments on various datasets. This section regards the experimenting phase following selection of the VisDroneHumans dataset at the sole dataset for this project.
 
 ### Model Selection
-Three models were identified for experimentation based on recent literature, these were RT-DETR [1] and several of the YOLO series models [2].
+Three models were identified for experimentation based on recent literature, these were RT-DETR [42] and several of the YOLO series models [11].
 #### YOLO Series
-You Only Look Once model series, as discussed in [the background section]( https://github.com/trap-fish/uav-human-detection/wiki/Introduction#background---object-detection) are a popular choice of models for real-time object detection. There are a multitude of versions now available for use online, with the YOLOv3 often seen as a key model in the development with the introduction of anchor boxes. With YOLOv11 by Ultralytics [3], which introduces an anchor-free approach to object detection, it was decided to select one anchor based and one anchor free model. YOLOv5 was selected as the anchor-based model, while YOLOv11 was selected as the anchor free one. 
+You Only Look Once model series, as discussed in [the background section]( https://github.com/trap-fish/uav-human-detection/wiki/Introduction#background---object-detection) are a popular choice of models for real-time object detection. There are a multitude of versions now available for use online, with the YOLOv3 often seen as a key model in the development with the introduction of anchor boxes. With YOLOv11 by Ultralytics [32], which introduces an anchor-free approach to object detection, it was decided to select one anchor based and one anchor free model. YOLOv5 was selected as the anchor-based model, while YOLOv11 was selected as the anchor free one. 
 Both models were trained in the Ultralytics framework, which allows for convenient editing of model architecture through YAML file configurations. This made it ideal for making changes such as the addition of the P2 detection head.
 An example file can be seen [in the YOLOv5n-P2]( https://github.com/trap-fish/uav-human-detection/blob/main/models/yolov5n-p2.yaml). The depth and width of the model refer to the multipliers which control the number of layers and the number of filters/channels – these multipliers are what define the nano, small, medium etc naming conventions commonly used in CNN models.
 ```
@@ -162,13 +162,5 @@ All models were trained using the same hyperparameters and evaluated on the vali
 | 150    | 16         | 20       | SDG       | True   | 0.015 | 0.7   | 0.4   | 0.1       | 0.5   | 0.5    | 1      | 0     
 
 ### Evaluation
-Models were evaluated at first using the inbuilt Ultralytics functions for evaluation, producing the mAP50 and mAP50-95 metrics. However, due to a bug in the Ultralytics framework, which interpolated the PR curve if it zeroed out, an alternative was chosen in Faster COCO Eval [4]. This would have been required later anyway to evaluate the Hailo models. The metric definitions remained the same, but with more accurate calculations for the average precision, the mathematical definitions for this are in the report.
+Models were evaluated at first using the inbuilt Ultralytics functions for evaluation, producing the mAP50 and mAP50-95 metrics. However, due to a bug in the Ultralytics framework, which interpolated the PR curve if it zeroed out, an alternative was chosen in Faster COCO Eval [33]. This would have been required later anyway to evaluate the Hailo models. The metric definitions remained the same, but with more accurate calculations for the average precision, the mathematical definitions for this are in the report.
 There were additional models, such as YOLOv5-L, YOLOv8n, RTDETR-L (Ultralytics implementation) among others, but based on a combination of slow training times, poor performance or at least no clear gains in performance compared to the v5 or v11 models selected, these were filtered out after evaluation. With the final models selected for deployment listed above.
-
-[1] W. Lv, Y. Zhao, Q. Chang, K. Huang, G. Wang, and Y. Liu, “RT-DETRv2: Improved Baseline with Bag-of-Freebies for Real-Time Detection Transformer,” *arXiv preprint arXiv:2407.17140*, 2024. [Online]. Available: https://arxiv.org/abs/2407.17140
-
-[2] J. Redmon and A. Farhadi, “YOLOv3: An Incremental Improvement,” Apr. 2018, arXiv:1804.02767 [cs]. [Online]. Available: http://arxiv.org/abs/1804.02767
-
-[3] G. Jocher and J. Qiu, “Ultralytics yolo11,” 2024. [Online]. Available: https://github.com/ultralytics/ultralytics
-
-[4] MiXaiLL76, “Faster-COCO-Eval: Faster interpretation of the original cocoeval,” 2024.
